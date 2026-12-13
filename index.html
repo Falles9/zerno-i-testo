@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <title>Зерно и Тесто — кофейня-пекарня в Москве</title>
+  <meta name="description" content="Спешелти-кофе, хлеб на живой закваске и уютные завтраки в центре Москвы. Кофейня-пекарня «Зерно и Тесто», ул. Пушкина, 214.">
+  <meta property="og:title" content="Зерно и Тесто — кофейня-пекарня в Москве">
+  <meta property="og:description" content="Спешелти-кофе и ремесленная выпечка на живой закваске. Каждый день с 08:00 до 21:00.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%232C1E16'/%3E%3Cellipse%20cx='32'%20cy='32'%20rx='14'%20ry='19'%20fill='none'%20stroke='%23FAF7F2'%20stroke-width='2.5'/%3E%3Cpath%20d='M32%2014c-7%2010-7%2026%200%2036M32%2014c7%2010%207%2026%200%2036'%20fill='none'%20stroke='%23C86D51'%20stroke-width='2.5'%20stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cream: 'rgb(var(--c-cream) / <alpha-value>)',
+            ink: 'rgb(var(--c-ink) / <alpha-value>)',
+            clay: 'rgb(var(--c-clay) / <alpha-value>)',
+            mocha: 'rgb(var(--c-mocha) / <alpha-value>)',
+            sand: 'rgb(var(--c-sand) / <alpha-value>)',
+            surface: 'rgb(var(--c-surface) / <alpha-value>)',
+            card: 'rgb(var(--c-card) / <alpha-value>)',
+            accent: 'rgb(var(--c-accent) / <alpha-value>)',
+            danger: 'rgb(var(--c-danger) / <alpha-value>)'
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 24px 70px -30px rgba(44, 30, 22, 0.35)',
+            card: '0 18px 40px -26px rgba(44, 30, 22, 0.3)'
+          },
+          opacity: {
+            15: '0.15',
+            35: '0.35',
+            45: '0.45',
+            55: '0.55',
+            65: '0.65',
+            85: '0.85'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --c-cream: 250 247 242;
+      --c-ink: 44 30 22;
+      --c-clay: 200 109 81;
+      --c-mocha: 128 107 92;
+      --c-sand: 239 229 215;
+      --c-surface: 244 239 231;
+      --c-card: 255 253 249;
+      --c-accent: 231 170 134;
+      --c-danger: 169 79 53;
+    }
+    html.dark {
+      color-scheme: dark;
+      --c-cream: 20 16 13;
+      --c-ink: 241 233 223;
+      --c-clay: 200 109 81;
+      --c-mocha: 166 148 131;
+      --c-sand: 42 34 27;
+      --c-surface: 28 23 19;
+      --c-card: 34 27 22;
+      --c-accent: 168 81 54;
+      --c-danger: 240 154 130;
+    }
+
+    [x-cloak] { display: none !important; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background-color: rgb(var(--c-cream)); }
+    body { background-color: rgb(var(--c-cream)); color: rgb(var(--c-ink)); overflow-x: hidden; transition: background-color .3s ease, color .3s ease; }
+    ::selection { background: #C86D51; color: #FAF7F2; }
+    :focus-visible { outline: 2px solid #C86D51; outline-offset: 3px; }
+    .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+
+    .noise { position: relative; isolation: isolate; }
+    .noise::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+    }
+
+    .hero-rise { animation: hero-rise 0.9s cubic-bezier(.22, 1, .36, 1) both; }
+    .hero-rise-delay-1 { animation-delay: 0.1s; }
+    .hero-rise-delay-2 { animation-delay: 0.2s; }
+    .hero-rise-delay-3 { animation-delay: 0.3s; }
+    @keyframes hero-rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .check-pop { animation: check-pop 0.55s cubic-bezier(.22, 1, .36, 1) both; }
+    @keyframes check-pop {
+      from { opacity: 0; transform: scale(0.55) rotate(-8deg); }
+      to { opacity: 1; transform: scale(1) rotate(0); }
+    }
+
+    .map-vignette { background-image: radial-gradient(circle at center, transparent 0%, rgb(var(--c-ink) / 0.3) 100%); }
+
+    input, select, button, textarea { font: inherit; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @supports (padding: max(0px)) {
+      .safe-bottom { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+    }
+  </style>
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#14100D' : '#FAF7F2');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body class="min-h-screen bg-cream font-sans text-ink antialiased" x-data="coffeeApp()" @scroll.window.passive="onScroll()" @keydown.escape.window="mobileOpen = false; if (bookingOpen) closeBooking()">
+  <a href="#main" class="sr-only z-[120] rounded-full bg-ink px-5 py-3 text-sm font-medium text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4">К содержанию</a>
+
+  <!-- Lucide-style icon sprite -->
+  <svg aria-hidden="true" class="pointer-events-none absolute h-0 w-0 overflow-hidden">
+    <symbol id="i-wheat" viewBox="0 0 24 24">
+      <path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/>
+    </symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24">
+      <path d="M10 2v2"/><path d="M14 2v2"/><path d="M6 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+    </symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24">
+      <path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>
+    </symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24">
+      <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+    </symbol>
+    <symbol id="i-message" viewBox="0 0 24 24">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </symbol>
+  </svg>
+
+  <!-- Header -->
+  <header class="fixed inset-x-0 top-0 z-50">
+    <div class="border-b backdrop-blur-xl transition-all duration-300" :class="scrolled ? 'border-ink/10 bg-cream/90 shadow-[0_12px_40px_-30px_rgba(44,30,22,0.6)]' : 'border-transparent bg-cream/70'">
+      <div class="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-[86px] lg:px-10">
+        <a href="#" class="group flex shrink-0 items-center gap-2.5" aria-label="Зерно и Тесто — на главную">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-cream transition-colors duration-300 group-hover:bg-clay lg:h-11 lg:w-11">
+            <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-wheat"></use></svg>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-display text-[1.2rem] font-semibold leading-none tracking-[-0.02em] sm:text-[1.35rem]">Зерно <span class="text-clay">&</span> Тесто</span>
+            <span class="mt-1 text-[8px] font-medium uppercase tracking-[0.26em] text-mocha sm:text-[9px]">кофейня · пекарня</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-8 lg:flex" aria-label="Основная навигация">
+          <a href="#menu" class="group relative py-2 text-[13px] font-medium text-ink/70 transition-colors hover:text-ink">
+            Меню
+            <span class="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-clay transition-transform duration-300 group-hover:scale-x-100"></span>
+          </a>
+          <a href="#why" class="group relative py-2 text-[13px] font-medium text-ink/70 transition-colors hover:text-ink">
+            Почему мы
+            <span class="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-clay transition-transform duration-300 group-hover:scale-x-100"></span>
+          </a>
+          <a href="#combo" class="group relative py-2 text-[13px] font-medium text-ink/70 transition-colors hover:text-ink">
+            Комбо дня
+            <span class="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-clay transition-transform duration-300 group-hover:scale-x-100"></span>
+          </a>
+          <a href="#contacts" class="group relative py-2 text-[13px] font-medium text-ink/70 transition-colors hover:text-ink">
+            Контакты
+            <span class="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-clay transition-transform duration-300 group-hover:scale-x-100"></span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" @click="toggleTheme()" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-ink/[0.04] text-ink transition-colors hover:bg-ink/10" :aria-label="dark ? 'Включить светлую тему' : 'Включить тёмную тему'" :title="dark ? 'Светлая тема' : 'Тёмная тема'">
+            <svg x-show="!dark" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-moon"></use></svg>
+            <svg x-show="dark" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-sun"></use></svg>
+          </button>
+          <button type="button" @click="openBooking()" class="hidden items-center gap-2 rounded-full bg-ink px-5 py-3 text-[13px] font-medium text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-clay hover:shadow-[0_14px_28px_-18px_rgba(200,109,81,0.9)] sm:inline-flex">
+            Забронировать столик
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-up-right"></use></svg>
+          </button>
+          <button type="button" @click="mobileOpen = !mobileOpen" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-ink/[0.04] text-ink transition-colors hover:bg-ink/10 lg:hidden" :aria-expanded="mobileOpen.toString()" aria-controls="mobile-nav" :aria-label="mobileOpen ? 'Закрыть меню' : 'Открыть меню'">
+            <svg x-show="!mobileOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-menu"></use></svg>
+            <svg x-show="mobileOpen" x-cloak class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" x-show="mobileOpen" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2" class="absolute inset-x-0 top-full border-b border-ink/10 bg-cream/95 backdrop-blur-xl lg:hidden">
+        <nav class="mx-auto w-full max-w-7xl px-5 py-5 sm:px-8" aria-label="Мобильная навигация">
+          <div class="flex flex-col">
+            <a href="#menu" @click="mobileOpen = false" class="flex items-center justify-between border-b border-ink/10 py-3.5 text-[15px] font-medium">Меню <svg class="h-4 w-4 text-clay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-right"></use></svg></a>
+            <a href="#why" @click="mobileOpen = false" class="flex items-center justify-between border-b border-ink/10 py-3.5 text-[15px] font-medium">Почему к нам возвращаются <svg class="h-4 w-4 text-clay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-right"></use></svg></a>
+            <a href="#combo" @click="mobileOpen = false" class="flex items-center justify-between border-b border-ink/10 py-3.5 text-[15px] font-medium">Комбо дня <svg class="h-4 w-4 text-clay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-right"></use></svg></a>
+            <a href="#contacts" @click="mobileOpen = false" class="flex items-center justify-between border-b border-ink/10 py-3.5 text-[15px] font-medium">Контакты <svg class="h-4 w-4 text-clay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+          <button type="button" @click="openBooking()" class="mt-5 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-cream">
+            Забронировать столик
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-up-right"></use></svg>
+          </button>
+          <p class="mt-4 text-center text-xs leading-5 text-mocha">Ежедневно 08:00—21:00 · ул. Пушкина, 214</p>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div x-show="mobileOpen" x-cloak x-transition.opacity class="fixed inset-0 z-40 bg-[#14100D]/25 backdrop-blur-[2px] lg:hidden" @click="mobileOpen = false"></div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="relative overflow-hidden pb-14 pt-[6.75rem] sm:pb-20 sm:pt-36 lg:pb-24 lg:pt-40" aria-labelledby="hero-title">
+      <div class="pointer-events-none absolute -right-32 -top-20 h-[420px] w-[420px] rounded-full bg-clay/[0.07] blur-3xl"></div>
+      <div class="pointer-events-none absolute -left-40 top-1/2 h-[380px] w-[380px] rounded-full bg-sand/70 blur-3xl"></div>
+
+      <div class="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-10 xl:gap-20">
+        <div class="relative z-10 max-w-2xl">
+          <div class="hero-rise flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-mocha sm:text-[11px]">
+            <span class="h-px w-8 bg-clay"></span>
+            <span>Москва · с 2019 года</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-rise hero-rise-delay-1 mt-5 font-display text-[2.55rem] font-medium leading-[1.01] tracking-[-0.04em] min-[380px]:text-[2.8rem] sm:mt-6 sm:text-[3.8rem] lg:text-[4.25rem] xl:text-[4.7rem]">
+            <span class="block">Спешелти-кофе</span>
+            <span class="block">и ремесленная</span>
+            <span class="block">выпечка</span>
+            <span class="relative inline-block italic text-clay">
+              на закваске
+              <svg aria-hidden="true" class="absolute -bottom-1 left-0 h-2.5 w-full text-clay/35 sm:-bottom-2 sm:h-3" viewBox="0 0 240 14" fill="none" preserveAspectRatio="none"><path d="M3 9.5C62 3 157 2.5 237 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            </span>
+          </h1>
+
+          <p class="hero-rise hero-rise-delay-2 mt-6 max-w-lg text-[15px] leading-7 text-ink/65 sm:mt-7 sm:text-base sm:leading-8">
+            В самом сердце Москвы — место, где каждое утро пахнет свежесмолотым зерном и тёплым тестом. Обжариваем кофе малыми партиями, печём на живой закваске и не торопим вас.
+          </p>
+
+          <div class="hero-rise hero-rise-delay-2 mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] font-medium text-ink/70">
+            <span class="inline-flex items-center gap-2">
+              <svg class="h-4 w-4 text-clay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clock"></use></svg>
+              Ежедневно 08:00—21:00
+            </span>
+            <span class="inline-flex items-center gap-2">
+              <svg class="h-4 w-4 text-clay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-sun"></use></svg>
+              Завтраки до 12:00
+            </span>
+          </div>
+
+          <div class="hero-rise hero-rise-delay-3 mt-8 flex flex-col gap-3 min-[420px]:flex-row sm:mt-9">
+            <a href="#menu" class="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink/85 hover:shadow-[0_16px_30px_-18px_rgba(44,30,22,0.7)] min-[420px]:w-auto">
+              Смотреть меню
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-down"></use></svg>
+            </a>
+            <button type="button" @click="openBooking()" class="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full border border-ink/20 px-6 py-3.5 text-sm font-medium text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ink/40 hover:bg-ink/[0.05] min-[420px]:w-auto">
+              Забронировать
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+
+          <div class="hero-rise hero-rise-delay-3 mt-8 hidden items-center gap-3 text-xs text-mocha sm:mt-10 sm:flex">
+            <span class="flex items-center gap-0.5 text-clay" aria-hidden="true">
+              <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" fill="currentColor" stroke="none"><use href="#i-star"></use></svg>
+              <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" fill="currentColor" stroke="none"><use href="#i-star"></use></svg>
+              <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" fill="currentColor" stroke="none"><use href="#i-star"></use></svg>
+              <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" fill="currentColor" stroke="none"><use href="#i-star"></use></svg>
+              <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" fill="currentColor" stroke="none"><use href="#i-star"></use></svg>
+            </span>
+            <span><strong class="font-semibold text-ink">4,9</strong> — оценка гостей</span>
+            <span class="h-1 w-1 rounded-full bg-clay/60"></span>
+            <span>Своя пекарня</span>
+          </div>
+        </div>
+
+        <div class="hero-rise hero-rise-delay-2 relative mx-auto w-full max-w-[560px] lg:max-w-none">
+          <div class="pointer-events-none absolute -right-4 -top-4 hidden h-24 w-24 rounded-full border border-clay/25 sm:block"></div>
+          <div class="pointer-events-none absolute -bottom-5 -left-5 hidden h-32 w-32 rounded-full bg-clay/10 blur-2xl sm:block"></div>
+
+          <div class="group relative overflow-hidden rounded-[1.75rem] bg-sand shadow-soft sm:rounded-[2.5rem]">
+            <img src="img/interior.jpg" srcset="img/interior-700.jpg 700w, img/interior.jpg 1400w" sizes="(min-width: 1024px) 48vw, (min-width: 640px) 90vw, 100vw" alt="Атмосферный интерьер кофейни с растениями, деревянными столами и большими окнами" class="h-[430px] w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.025] sm:h-[540px] lg:h-[630px]" fetchpriority="high">
+            <div class="absolute inset-0 bg-gradient-to-t from-[rgba(44,30,22,0.45)] via-[rgba(44,30,22,0)] to-[rgba(44,30,22,0.1)]"></div>
+
+            <div class="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-ink/35 px-3.5 py-2 text-[10px] font-medium uppercase tracking-[0.16em] text-cream backdrop-blur-md sm:left-6 sm:top-6">
+              <span class="h-1.5 w-1.5 rounded-full bg-clay"></span>
+              Обжарка малыми партиями
+            </div>
+
+            <div class="absolute inset-x-4 bottom-4 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[320px]">
+              <div class="flex items-center gap-3.5 rounded-2xl border border-white/60 bg-cream/95 p-3.5 shadow-card backdrop-blur-xl sm:p-4">
+                <img src="img/ethiopia.jpg" alt="Кофе с латте-артом на деревянном столе" class="h-14 w-14 shrink-0 rounded-xl object-cover sm:h-16 sm:w-16" loading="lazy">
+                <div class="min-w-0">
+                  <p class="text-[9px] font-semibold uppercase tracking-[0.18em] text-clay">Сегодня в чашке</p>
+                  <p class="mt-1 truncate font-display text-lg font-semibold leading-tight sm:text-xl">Эфиопия Гуджи</p>
+                  <p class="mt-1 truncate text-[11px] text-mocha">фильтр · персик · жасмин</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature strip -->
+    <div class="border-y border-ink/10 bg-surface/75">
+      <div class="mx-auto grid w-full max-w-7xl grid-cols-2 gap-x-4 gap-y-2.5 px-5 py-4 text-center text-[9px] font-semibold uppercase tracking-[0.2em] text-ink/55 sm:flex sm:items-center sm:justify-between sm:gap-7 sm:px-8 sm:text-left sm:text-[10px] lg:px-10">
+        <span>Своя обжарка</span>
+        <span class="hidden h-1 w-1 shrink-0 rounded-full bg-clay/60 sm:block"></span>
+        <span>Живая закваска</span>
+        <span class="hidden h-1 w-1 shrink-0 rounded-full bg-clay/60 sm:block"></span>
+        <span>Завтраки с 08:00</span>
+        <span class="hidden h-1 w-1 shrink-0 rounded-full bg-clay/60 sm:block"></span>
+        <span>Wi-Fi и розетки</span>
+      </div>
+    </div>
+
+    <!-- Menu -->
+    <section id="menu" class="scroll-mt-24 py-20 sm:py-24 lg:py-32" aria-labelledby="menu-title">
+      <div class="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-clay sm:text-[11px]">
+              <span class="h-px w-8 bg-clay"></span>
+              Наше меню
+            </p>
+            <h2 id="menu-title" class="mt-5 font-display text-[2.15rem] font-medium leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[3.4rem]">
+              Меню, в котором всё <span class="italic text-clay">на своём месте</span>
+            </h2>
+          </div>
+          <p class="max-w-sm text-sm leading-6 text-mocha lg:pb-1">
+            Сезонные продукты, зерно локальной обжарки и тесто, которому мы даём время. Без лишнего — только то, что хочется повторить.
+          </p>
+        </div>
+
+        <div class="mt-10 lg:mt-12">
+          <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div role="tablist" aria-label="Разделы меню" class="grid w-full grid-cols-2 gap-1 rounded-2xl border border-ink/10 bg-surface/75 p-1.5 sm:inline-flex sm:w-auto sm:gap-0 sm:rounded-full">
+              <template x-for="tab in tabs" :key="tab.id">
+                <button type="button" role="tab" :id="'tab-' + tab.id" :aria-selected="activeTab === tab.id" :aria-controls="'panel-' + tab.id" @click="activeTab = tab.id" class="flex min-h-[44px] flex-1 items-center justify-center rounded-full px-3 py-2.5 text-[13px] font-medium transition-all duration-300 sm:px-7" :class="activeTab === tab.id ? 'bg-ink text-cream shadow-[0_8px_20px_-12px_rgba(44,30,22,0.8)]' : 'text-ink/60 hover:bg-ink/[0.06] hover:text-ink'">
+                  <span x-text="tab.label"></span>
+                </button>
+              </template>
+            </div>
+            <p class="max-w-md text-xs leading-5 text-mocha lg:max-w-sm lg:text-right" x-text="currentTab.note"></p>
+          </div>
+
+          <div class="mt-7 sm:mt-8">
+            <template x-for="tab in tabs" :key="tab.id">
+              <div x-show="activeTab === tab.id" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" role="tabpanel" :id="'panel-' + tab.id" :aria-labelledby="'tab-' + tab.id">
+                <div class="grid gap-3.5 sm:grid-cols-2 sm:gap-4 lg:gap-5">
+                  <template x-for="(item, index) in tab.items" :key="item.name">
+                    <article class="group relative flex flex-col overflow-hidden rounded-[1.4rem] border border-ink/10 bg-card/60 transition-all duration-300 hover:-translate-y-1 hover:border-clay/30 hover:bg-card hover:shadow-card">
+                      <div class="relative aspect-[3/2] overflow-hidden bg-sand">
+                        <img :src="item.image" :alt="item.name" width="600" height="400" loading="lazy" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+                        <template x-if="item.badge">
+                          <span class="absolute left-3 top-3 rounded-full bg-cream/90 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-clay backdrop-blur-sm" x-text="item.badge"></span>
+                        </template>
+                      </div>
+                      <div class="flex flex-1 flex-col p-5 sm:p-6">
+                        <div class="flex items-start justify-between gap-4">
+                          <h3 class="min-w-0 font-display text-xl font-semibold leading-tight tracking-[-0.015em] sm:text-[1.35rem]" x-text="item.name"></h3>
+                          <p class="shrink-0 whitespace-nowrap font-display text-xl font-semibold leading-none text-clay sm:text-[1.4rem]"><span x-text="item.price"></span> <span class="text-sm font-normal">₽</span></p>
+                        </div>
+                        <p class="mb-5 mt-2.5 max-w-md text-[13px] leading-6 text-ink/55" x-text="item.description"></p>
+                        <div class="mt-auto flex items-center justify-between border-t border-ink/10 pt-4">
+                          <span class="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-mocha">
+                            <span class="h-1 w-1 rounded-full bg-clay"></span>
+                            <span x-text="item.meta"></span>
+                          </span>
+                          <span class="font-display text-sm italic text-ink/25" x-text="String(index + 1).padStart(2, '0')"></span>
+                        </div>
+                      </div>
+                    </article>
+                  </template>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="mt-7 flex flex-col gap-4 border-t border-ink/10 pt-5 sm:flex-row sm:items-center sm:justify-between lg:mt-9">
+            <p class="max-w-xl text-xs leading-5 text-mocha">Альтернативное молоко — +50 ₽. Пожалуйста, сообщите команде об аллергиях: поможем выбрать безопасное блюдо.</p>
+            <a href="#combo" class="group inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-ink transition-colors hover:text-clay">
+              Поймать утренний сет
+              <svg class="h-4 w-4 text-clay transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-right"></use></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why us -->
+    <section id="why" class="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10 lg:pb-32" aria-labelledby="why-title">
+      <div class="mx-auto w-full max-w-7xl">
+        <div class="noise relative overflow-hidden rounded-[1.75rem] bg-ink px-5 py-12 text-cream sm:rounded-[2.5rem] sm:px-9 sm:py-16 lg:px-14 lg:py-20">
+          <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-clay/15 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-[#8A5A41]/20 blur-3xl"></div>
+
+          <div class="relative z-10">
+            <div class="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+              <div class="max-w-xl">
+                <p class="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-clay sm:text-[11px]">
+                  <span class="h-px w-8 bg-clay"></span>
+                  Почему мы
+                </p>
+                <h2 id="why-title" class="mt-5 font-display text-[2.15rem] font-medium leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-[3.3rem]">
+                  Почему к нам <span class="italic text-accent">возвращаются</span>
+                </h2>
+              </div>
+              <p class="max-w-xs text-sm leading-6 text-cream/55 lg:pb-1 lg:text-right">
+                За каждой чашкой и каждым батоном — люди, привычки и немного здорового упрямства.
+              </p>
+            </div>
+
+            <div class="mt-10 grid gap-3.5 sm:grid-cols-3 sm:gap-4 lg:mt-12 lg:gap-5">
+              <article class="group flex flex-col rounded-[1.4rem] border border-cream/10 bg-cream/[0.035] p-6 transition-colors duration-300 hover:border-clay/35 hover:bg-cream/[0.06]">
+                <div class="flex items-start justify-between">
+                  <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-clay/15 text-accent">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-flame"></use></svg>
+                  </span>
+                  <span class="font-display text-sm italic text-cream/20">01</span>
+                </div>
+                <h3 class="mt-8 font-display text-2xl font-semibold tracking-[-0.015em]">Свежая обжарка</h3>
+                <p class="mt-3 text-[13px] leading-6 text-cream/55">Обжариваем зерно малыми партиями каждую неделю. На каждой пачке — дата обжарки, а не абстрактный «срок годности».</p>
+                <span class="mt-6 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-cream/35">
+                  <span class="h-1 w-1 rounded-full bg-clay"></span>
+                  каждую неделю
+                </span>
+              </article>
+
+              <article class="group flex flex-col rounded-[1.4rem] border border-cream/10 bg-cream/[0.035] p-6 transition-colors duration-300 hover:border-clay/35 hover:bg-cream/[0.06]">
+                <div class="flex items-start justify-between">
+                  <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-clay/15 text-accent">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-wheat"></use></svg>
+                  </span>
+                  <span class="font-display text-sm italic text-cream/20">02</span>
+                </div>
+                <h3 class="mt-8 font-display text-2xl font-semibold tracking-[-0.015em]">Натуральная закваска</h3>
+                <p class="mt-3 text-[13px] leading-6 text-cream/55">Нашему тесту больше семи лет. Только мука, вода, соль и время — без улучшителей, разрыхлителей и компромиссов.</p>
+                <span class="mt-6 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-cream/35">
+                  <span class="h-1 w-1 rounded-full bg-clay"></span>
+                  без спешки
+                </span>
+              </article>
+
+              <article class="group flex flex-col rounded-[1.4rem] border border-cream/10 bg-cream/[0.035] p-6 transition-colors duration-300 hover:border-clay/35 hover:bg-cream/[0.06]">
+                <div class="flex items-start justify-between">
+                  <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-clay/15 text-accent">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-wifi"></use></svg>
+                  </span>
+                  <span class="font-display text-sm italic text-cream/20">03</span>
+                </div>
+                <h3 class="mt-8 font-display text-2xl font-semibold tracking-[-0.015em]">Уютно поработать</h3>
+                <p class="mt-3 text-[13px] leading-6 text-cream/55">Розетки и быстрый Wi-Fi у каждого стола. Наливаем кофе, не торопим с ноутбуком и всегда рады тишине.</p>
+                <span class="mt-6 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.16em] text-cream/35">
+                  <span class="h-1 w-1 rounded-full bg-clay"></span>
+                  розетки у столов
+                </span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Combo -->
+    <section id="combo" class="scroll-mt-24 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-10 lg:pb-32" aria-labelledby="combo-title">
+      <div class="mx-auto w-full max-w-7xl">
+        <div class="noise relative overflow-hidden rounded-[1.75rem] bg-clay dark:bg-[#8E4631] sm:rounded-[2.5rem]">
+          <div class="grid lg:grid-cols-[1.06fr_0.94fr]">
+            <div class="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16 xl:px-16">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="inline-flex items-center gap-2 rounded-full bg-ink/10 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink">
+                  <span class="h-1.5 w-1.5 rounded-full bg-ink"></span>
+                  Комбо дня
+                </span>
+                <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/55">каждый день до 12:00</span>
+              </div>
+
+              <h2 id="combo-title" class="mt-7 font-display text-[2.6rem] font-medium leading-[0.95] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[4rem]">
+                Утренний <span class="italic">сет</span>
+              </h2>
+
+              <p class="mt-5 max-w-md text-[15px] leading-7 text-ink/75 sm:text-base">
+                Капучино + миндальный круассан за <strong class="font-semibold text-ink">390 ₽</strong> до 12:00. Спокойное утро начинается здесь.
+              </p>
+
+              <div class="mt-7 flex flex-wrap items-center gap-5">
+                <button type="button" @click="openBooking()" class="inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink/85 hover:shadow-[0_16px_30px_-18px_rgba(44,30,22,0.65)]">
+                  Забронировать столик
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-up-right"></use></svg>
+                </button>
+                <a href="#menu" class="group inline-flex items-center gap-2 text-sm font-semibold text-ink transition-opacity hover:opacity-65">
+                  Смотреть меню
+                  <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-right"></use></svg>
+                </a>
+              </div>
+
+              <p class="mt-6 max-w-sm text-[11px] leading-5 text-ink/50">Предложение действует ежедневно до 12:00, кроме праздничных дней. Не суммируется с другими акциями.</p>
+            </div>
+
+            <div class="group relative min-h-[280px] overflow-hidden sm:min-h-[350px] lg:min-h-full">
+              <img src="img/croissants.jpg" srcset="img/croissants-600.jpg 600w, img/croissants.jpg 1200w" sizes="(min-width: 1024px) 46vw, 100vw" alt="Свежие круассаны с сахарной пудрой из пекарни" class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]" loading="lazy">
+              <div class="absolute inset-0 bg-gradient-to-t from-[rgba(44,30,22,0.35)] via-transparent to-transparent lg:bg-gradient-to-r lg:from-clay lg:via-transparent lg:to-transparent"></div>
+              <div class="absolute right-5 top-5 flex h-[86px] w-[86px] rotate-6 flex-col items-center justify-center rounded-full bg-cream text-center shadow-[0_18px_36px_-18px_rgba(44,30,22,0.55)] sm:right-7 sm:top-7">
+                <span class="text-[8px] font-semibold uppercase tracking-[0.13em] text-mocha">каждый день</span>
+                <span class="mt-0.5 font-display text-lg font-semibold leading-tight text-ink">до 12:00</span>
+              </div>
+              <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-7 sm:left-7 sm:right-7 lg:bottom-8 lg:left-8">
+                <p class="max-w-[180px] font-display text-2xl font-medium leading-tight text-[#FAF7F2] drop-shadow-sm">Свежая выпечка с 08:00</p>
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 bg-black/20 text-[#FAF7F2] backdrop-blur-md">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-wheat"></use></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contacts" class="noise relative scroll-mt-24 overflow-hidden bg-ink text-cream">
+    <div class="pointer-events-none absolute -right-40 top-0 h-[420px] w-[420px] rounded-full bg-clay/10 blur-3xl"></div>
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-5 pb-8 pt-16 sm:px-8 sm:pt-20 lg:px-10 lg:pt-24">
+      <div class="flex flex-col gap-6 border-b border-cream/10 pb-10 sm:flex-row sm:items-end sm:justify-between sm:pb-12">
+        <div>
+          <p class="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-accent sm:text-[11px]">
+            <span class="h-px w-8 bg-accent"></span>
+            До встречи
+          </p>
+          <h2 class="mt-4 max-w-xl font-display text-[2.15rem] font-medium leading-[1.03] tracking-[-0.03em] sm:text-5xl">
+            Заходите на кофе <span class="italic text-accent">без повода</span>
+          </h2>
+        </div>
+        <button type="button" @click="openBooking()" class="inline-flex min-h-[50px] w-full shrink-0 items-center justify-center gap-2.5 rounded-full border border-cream/25 px-6 py-3 text-sm font-medium text-cream transition-all duration-300 hover:border-clay hover:bg-clay hover:text-[#2C1E16] sm:w-auto">
+          Забронировать столик
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-up-right"></use></svg>
+        </button>
+      </div>
+
+      <div class="grid gap-10 pt-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8 lg:pt-12">
+        <div class="md:col-span-2 lg:col-span-5">
+          <a href="#" class="inline-flex items-center gap-3" aria-label="Зерно и Тесто — на главную">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-clay text-[#2C1E16]">
+              <svg class="h-[23px] w-[23px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#i-wheat"></use></svg>
+            </span>
+            <span class="flex flex-col">
+              <span class="font-display text-[1.4rem] font-semibold leading-none tracking-[-0.02em]">Зерно <span class="text-accent">&</span> Тесто</span>
+              <span class="mt-1.5 text-[9px] font-medium uppercase tracking-[0.26em] text-cream/45">кофейня · пекарня</span>
+            </span>
+          </a>
+          <p class="mt-5 max-w-sm text-sm leading-6 text-cream/55">
+            Спешелти-кофе, хлеб на живой закваске и тихие завтраки в центре Москвы. Место, куда хочется вернуться ещё до того, как допита чашка.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-2.5">
+            <a href="https://t.me/zernoitesto" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-cream/15 px-4 py-2.5 text-xs font-medium text-cream/75 transition-colors hover:border-accent/50 hover:text-cream">
+              <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-send"></use></svg>
+              Telegram
+            </a>
+            <a href="https://vk.com/zernoitesto" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-cream/15 px-4 py-2.5 text-xs font-medium text-cream/75 transition-colors hover:border-accent/50 hover:text-cream">
+              <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-message"></use></svg>
+              ВКонтакте
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-cream/40">Контакты</p>
+          <div class="mt-5 space-y-5">
+            <a href="https://yandex.ru/maps/?text=Москва%2C%20улица%20Пушкина%2C%20214" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-3 text-sm leading-6 text-cream/70 transition-colors hover:text-cream">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-map-pin"></use></svg>
+              <span>Москва,<br>ул. Пушкина, 214</span>
+            </a>
+            <div class="flex items-start gap-3 text-sm leading-6 text-cream/70">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-clock"></use></svg>
+              <span>Ежедневно 08:00—21:00<br><span class="text-cream/40">кухня до 20:30</span></span>
+            </div>
+            <a href="tel:+78652221414" class="group flex items-start gap-3 text-sm leading-6 text-cream transition-colors hover:text-accent">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-phone"></use></svg>
+              <span class="font-medium tracking-wide">+7 (8652) 22-14-14</span>
+            </a>
+          </div>
+          <p class="mt-6 text-xs leading-5 text-cream/35">5 минут пешком от метро «Пушкинская». Рядом — городская парковка.</p>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div class="relative min-h-[280px] overflow-hidden rounded-[1.5rem] border border-cream/10 bg-cream/[0.04]">
+            <svg aria-hidden="true" class="absolute inset-0 h-full w-full text-cream/[0.09]" viewBox="0 0 480 320" fill="none" preserveAspectRatio="none">
+              <path d="M-20 260 100 190l120 42 104-86 176 44" stroke="currentColor" stroke-width="18"/>
+              <path d="M92-20 150 74l-40 92 64 174" stroke="currentColor" stroke-width="14"/>
+              <path d="m286-20-40 88 74 58-32 82 34 132" stroke="currentColor" stroke-width="10"/>
+              <path d="m-10 76 110-18 90 48 102-26 198 45" stroke="currentColor" stroke-width="6"/>
+              <path d="m356 0-26 96 84 56-16 188" stroke="currentColor" stroke-width="5"/>
+            </svg>
+            <div class="map-vignette absolute inset-0"></div>
+            <div class="absolute inset-0 flex flex-col items-center justify-center px-5 text-center">
+              <div class="relative flex h-14 w-14 items-center justify-center rounded-full bg-clay text-[#2C1E16] shadow-[0_0_0_8px_rgba(200,109,81,0.12)]">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-map-pin"></use></svg>
+              </div>
+              <p class="mt-4 font-display text-xl font-semibold text-cream">Пушкина, 214</p>
+              <p class="mt-1 text-[11px] uppercase tracking-[0.16em] text-cream/40">карта скоро появится</p>
+              <a href="https://yandex.ru/maps/?text=Москва%2C%20улица%20Пушкина%2C%20214" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 rounded-full border border-cream/20 bg-ink/30 px-4 py-2 text-[11px] font-medium text-cream/80 backdrop-blur-sm transition-colors hover:border-clay hover:text-cream">
+                Построить маршрут
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-up-right"></use></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col gap-3 border-t border-cream/10 pt-6 text-[11px] text-cream/35 sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 «Зерно и Тесто». Все права защищены.</p>
+        <p class="flex items-center gap-3">
+          <span>Москва</span>
+          <span class="h-1 w-1 rounded-full bg-clay/60"></span>
+          <span>Сделано с любовью к кофе и тесту</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking modal -->
+  <div x-show="bookingOpen" x-cloak class="fixed inset-0 z-[100]" role="dialog" aria-modal="true" :aria-labelledby="success ? 'booking-success-title' : 'booking-title'">
+    <div x-show="bookingOpen" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" class="absolute inset-0 bg-[#14100D]/70 backdrop-blur-sm" @click="closeBooking()"></div>
+
+    <div class="absolute inset-0 overflow-y-auto overscroll-contain" @click="closeBooking()">
+      <div class="flex min-h-full items-end justify-center sm:items-center sm:p-6">
+        <div x-show="bookingOpen" @click.stop x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-6 sm:translate-y-0 sm:scale-95" x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100" x-transition:leave-end="opacity-0 translate-y-6 sm:translate-y-0 sm:scale-95" class="safe-bottom relative max-h-[92dvh] w-full max-w-[540px] overflow-y-auto rounded-t-[1.9rem] bg-cream px-5 pb-8 pt-7 shadow-2xl no-scrollbar sm:max-h-[calc(100dvh-3rem)] sm:rounded-[1.9rem] sm:px-8 sm:py-8">
+
+          <button type="button" @click="closeBooking()" class="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/10 bg-ink/[0.05] text-ink/55 transition-colors hover:bg-ink/10 hover:text-ink" aria-label="Закрыть окно бронирования">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-close"></use></svg>
+          </button>
+
+          <div x-show="!success" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0">
+            <div class="flex items-center gap-3.5 pr-10">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-clay/10 text-clay">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="#i-coffee"></use></svg>
+              </span>
+              <div>
+                <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-clay">Бронирование</p>
+                <h2 id="booking-title" class="mt-1 font-display text-[1.8rem] font-semibold leading-none tracking-[-0.025em] sm:text-[2rem]">Забронировать столик</h2>
+              </div>
+            </div>
+
+            <p class="mt-5 max-w-sm text-[13px] leading-6 text-ink/55">Оставьте контакты и удобное время. Перезвоним в течение 15 минут, чтобы подтвердить бронь.</p>
+
+            <form class="mt-6" @submit.prevent="submitBooking()" novalidate>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="block">
+                  <span class="mb-2 block text-xs font-medium text-ink/70">Ваше имя</span>
+                  <input type="text" x-ref="nameInput" x-model.trim="form.name" @input="formError = ''" autocomplete="name" placeholder="Анна" class="block w-full rounded-xl border border-ink/15 bg-ink/[0.04] px-4 py-3.5 text-base text-ink outline-none transition placeholder:text-ink/30 focus:border-clay/60 focus:bg-ink/[0.06] focus:ring-4 focus:ring-clay/10" required>
+                </label>
+                <label class="block">
+                  <span class="mb-2 block text-xs font-medium text-ink/70">Телефон</span>
+                  <input type="tel" x-model.trim="form.phone" @input="formError = ''" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" class="block w-full rounded-xl border border-ink/15 bg-ink/[0.04] px-4 py-3.5 text-base text-ink outline-none transition placeholder:text-ink/30 focus:border-clay/60 focus:bg-ink/[0.06] focus:ring-4 focus:ring-clay/10" required>
+                </label>
+                <label class="block">
+                  <span class="mb-2 block text-xs font-medium text-ink/70">Количество гостей</span>
+                  <span class="relative block">
+                    <select x-model="form.guests" class="block w-full appearance-none rounded-xl border border-ink/15 bg-ink/[0.04] px-4 py-3.5 pr-10 text-base text-ink outline-none transition focus:border-clay/60 focus:bg-ink/[0.06] focus:ring-4 focus:ring-clay/10">
+                      <option value="1">1 гость</option>
+                      <option value="2">2 гостя</option>
+                      <option value="3">3 гостя</option>
+                      <option value="4">4 гостя</option>
+                      <option value="5">5 гостей</option>
+                      <option value="6+">6 и более</option>
+                    </select>
+                    <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                </label>
+                <label class="block">
+                  <span class="mb-2 block text-xs font-medium text-ink/70">Время</span>
+                  <input type="time" x-model="form.time" @input="formError = ''" min="08:00" max="20:30" step="900" class="block w-full rounded-xl border border-ink/15 bg-ink/[0.04] px-4 py-3.5 text-base text-ink outline-none transition focus:border-clay/60 focus:bg-ink/[0.06] focus:ring-4 focus:ring-clay/10" required>
+                </label>
+              </div>
+
+              <p x-show="formError" x-cloak x-transition.opacity x-text="formError" class="mt-4 rounded-xl border border-clay/15 bg-clay/[0.07] px-4 py-3 text-xs leading-5 text-danger" role="alert" aria-live="polite"></p>
+
+              <button type="submit" :disabled="sending" class="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-cream transition-all duration-300 hover:bg-ink/85 disabled:cursor-wait disabled:opacity-80">
+                <span x-show="!sending" class="inline-flex items-center gap-2.5">
+                  Подтвердить бронь
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-right"></use></svg>
+                </span>
+                <span x-show="sending" x-cloak class="inline-flex items-center gap-2.5">
+                  Отправляем
+                  <span class="h-4 w-4 animate-spin rounded-full border-2 border-cream/30 border-t-cream"></span>
+                </span>
+              </button>
+              <p class="mt-3 px-2 text-center text-[10px] leading-4 text-ink/35">Нажимая на кнопку, вы соглашаетесь на обработку персональных данных. Никакого спама — только подтверждение брони.</p>
+            </form>
+          </div>
+
+          <div x-show="success" x-cloak x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-3" x-transition:enter-end="opacity-100 translate-y-0" class="pb-1 pt-4 text-center sm:pt-2" aria-live="polite">
+            <div class="check-pop relative mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-clay/10">
+              <span class="absolute inset-2 rounded-full border border-clay/20"></span>
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-clay text-cream shadow-[0_10px_24px_-10px_rgba(200,109,81,0.8)]">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"></use></svg>
+              </span>
+            </div>
+            <p class="mt-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-clay">Бронь принята</p>
+            <h2 id="booking-success-title" class="mt-2 font-display text-[2.1rem] font-semibold leading-tight tracking-[-0.03em] sm:text-[2.5rem]">
+              Ждём вас, <span class="italic text-clay" x-text="form.name.trim().split(' ')[0]"></span>!
+            </h2>
+            <p class="mx-auto mt-4 max-w-sm text-[13px] leading-6 text-ink/60">
+              Мы сохранили столик на <strong class="font-semibold text-ink"><span x-text="form.guests"></span> чел.</strong> к <strong class="font-semibold text-ink" x-text="form.time"></strong>. Перезвоним на <a :href="'tel:' + form.phone.replace(/[^+0-9]/g, '')" class="font-medium text-clay underline decoration-clay/30 underline-offset-4" x-text="form.phone"></a>, чтобы подтвердить бронь.
+            </p>
+
+            <div class="mt-6 flex items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-surface/75 px-4 py-3.5 text-left sm:px-5">
+              <div>
+                <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-mocha">Номер брони</p>
+                <p class="mt-1 font-display text-lg font-semibold text-ink" x-text="bookingRef"></p>
+              </div>
+              <div class="text-right">
+                <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-mocha">Где</p>
+                <p class="mt-1 text-[11px] font-medium leading-4 text-ink/65">Пушкина, 214<br>Москва</p>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-col gap-2.5">
+              <button type="button" @click="closeBooking()" class="inline-flex min-h-[50px] w-full items-center justify-center rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-cream transition-colors hover:bg-ink/85">Отлично, до встречи</button>
+              <button type="button" @click="success = false; $nextTick(() => $refs.nameInput?.focus())" class="inline-flex min-h-[44px] items-center justify-center rounded-full px-4 py-2 text-xs font-medium text-ink/50 transition-colors hover:text-ink">Изменить данные брони</button>
+            </div>
+            <p class="mt-3 text-[10px] text-ink/30">Если планы изменятся, просто позвоните нам: <a href="tel:+78652221414" class="underline underline-offset-2 hover:text-clay">+7 (8652) 22-14-14</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function coffeeApp() {
+      return {
+        scrolled: false,
+        mobileOpen: false,
+        bookingOpen: false,
+        activeTab: 'coffee',
+        dark: document.documentElement.classList.contains('dark'),
+        sending: false,
+        success: false,
+        formError: '',
+        bookingRef: '',
+        form: { name: '', phone: '', guests: '2', time: '12:00' },
+        tabs: [
+          {
+            id: 'coffee',
+            label: 'Кофе',
+            note: 'Зерно светлой обжарки. Молоко на выбор: обычное, овсяное или миндальное — +50 ₽. Любой сироп — +40 ₽.',
+            items: [
+              { name: 'Эспрессо', description: 'Плотный, с нотами тёмного шоколада и вишни', meta: '40 мл', price: '190', badge: 'классика', image: 'img/espresso.jpg' },
+              { name: 'Капучино', description: 'Двойной эспрессо и мягкая молочная пенка', meta: '250 мл', price: '260', badge: 'хит', image: 'img/cappuccino.jpg' },
+              { name: 'Латте', description: 'Двойной эспрессо, молоко и тонкая молочная пенка', meta: '300 мл', price: '290', badge: '', image: 'img/latte.jpg' },
+              { name: 'Айс-латте', description: 'Эспрессо, холодное молоко и лёд — освежающая классика', meta: '350 мл', price: '310', badge: 'холодный', image: 'img/iced-latte.jpg' },
+              { name: 'Фильтр V60', description: 'Эфиопия Гуджи: жасмин, персик и мёд', meta: '250 мл', price: '290', badge: 'спешелти', image: 'img/v60.jpg' },
+              { name: 'Флэт уайт', description: 'Больше кофе, меньше молока, яркий вкус', meta: '200 мл', price: '280', badge: '', image: 'img/flatwhite.jpg' }
+            ]
+          },
+          {
+            id: 'breakfast',
+            label: 'Завтраки',
+            note: 'Готовим с 08:00 до 12:00. Каждое блюдо подаём с хлебом на живой закваске.',
+            items: [
+              { name: 'Сырники с грушей', description: 'Из фермерского творога, карамелизированная груша и сметана', meta: '260 г', price: '390', badge: 'хит', image: 'img/pancakes.jpg' },
+              { name: 'Авокадо-тост', description: 'Хлеб на закваске, гуакамоле, яйцо пашот и зелёное масло', meta: '240 г', price: '420', badge: '', image: 'img/avocado.jpg' },
+              { name: 'Шакшука', description: 'Томаты, болгарский перец, яйца и домашняя чиабатта', meta: '330 г', price: '440', badge: 'остро', image: 'img/shakshuka.jpg' },
+              { name: 'Гранола с йогуртом', description: 'Домашняя гранола, греческий йогурт и сезонные ягоды', meta: '250 г', price: '290', badge: 'лёгкое', image: 'img/parfait.jpg' }
+            ]
+          },
+          {
+            id: 'bakery',
+            label: 'Выпечка',
+            note: 'Печём небольшими партиями каждое утро. Когда закончится — придётся подождать до завтра.',
+            items: [
+              { name: 'Миндальный круассан', description: '36 слоёв, миндальный крем и хрустящий миндаль', meta: '95 г', price: '230', badge: 'из печи', image: 'img/croissant.jpg' },
+              { name: 'Хлеб на закваске', description: 'Пшенично-ржаной, с орехами и хрустящей коркой', meta: '500 г', price: '320', badge: 'наш', image: 'img/bread.jpg' },
+              { name: 'Улитка с корицей', description: 'Сдобное тесто, корица и сливочная глазурь', meta: '120 г', price: '210', badge: '', image: 'img/cinnamon.jpg' },
+              { name: 'Тарт с инжиром', description: 'Песочная основа, крем-фреш и сезонный инжир', meta: '110 г', price: '260', badge: 'сезон', image: 'img/tart.jpg' }
+            ]
+          },
+          {
+            id: 'syrups',
+            label: 'Сиропы',
+            note: 'Десять сиропов на выбор. Добавьте к любому напитку — 40 ₽ за порцию, бармен подскажет сочетание.',
+            items: [
+              { name: 'Ваниль', description: 'Тёплая сладость и аромат натуральной ванили', meta: '15 мл', price: '40', badge: 'классика', image: 'img/syrup-vanilla.jpg' },
+              { name: 'Карамель', description: 'Густая карамель с нотами сливочного ириса', meta: '15 мл', price: '40', badge: 'хит', image: 'img/syrup-caramel.jpg' },
+              { name: 'Солёная карамель', description: 'Карамель с морской солью — к латте и флэт уайту', meta: '15 мл', price: '40', badge: 'топ', image: 'img/syrup-salted-caramel.jpg' },
+              { name: 'Лесной орех', description: 'Мягкий ореховый вкус, особенно хорош в капучино', meta: '15 мл', price: '40', badge: '', image: 'img/syrup-hazelnut.jpg' },
+              { name: 'Кокос', description: 'Нежный тропический аромат для холодного кофе', meta: '15 мл', price: '40', badge: '', image: 'img/syrup-coconut.jpg' },
+              { name: 'Малина', description: 'Ягодная кислинка и яркий малиновый аромат', meta: '15 мл', price: '40', badge: '', image: 'img/syrup-raspberry.jpg' },
+              { name: 'Лаванда', description: 'Цветочный акцент для латте и айс-латте', meta: '15 мл', price: '40', badge: 'сезон', image: 'img/syrup-lavender.jpg' },
+              { name: 'Корица', description: 'Пряная корица — классика утреннего капучино', meta: '15 мл', price: '40', badge: '', image: 'img/syrup-cinnamon.jpg' },
+              { name: 'Шоколад', description: 'Тёмный шоколад для мокко и десертных напитков', meta: '15 мл', price: '40', badge: '', image: 'img/syrup-chocolate.jpg' },
+              { name: 'Апельсин', description: 'Цитрусовая свежесть к эспрессо и айс-латте', meta: '15 мл', price: '40', badge: '', image: 'img/syrup-orange.jpg' }
+            ]
+          }
+        ],
+
+        get currentTab() {
+          return this.tabs.find(tab => tab.id === this.activeTab) || this.tabs[0];
+        },
+
+        init() {
+          this.dark = document.documentElement.classList.contains('dark');
+          this.onScroll();
+        },
+
+        onScroll() {
+          this.scrolled = window.scrollY > 18;
+        },
+
+        toggleTheme() {
+          this.dark = !this.dark;
+          document.documentElement.classList.toggle('dark', this.dark);
+          try { localStorage.setItem('theme', this.dark ? 'dark' : 'light'); } catch (e) {}
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', this.dark ? '#14100D' : '#FAF7F2');
+        },
+
+        openBooking() {
+          this.mobileOpen = false;
+          this.success = false;
+          this.formError = '';
+          this.bookingOpen = true;
+          document.body.style.overflow = 'hidden';
+          if (window.matchMedia('(min-width: 640px)').matches) {
+            this.$nextTick(() => {
+              if (this.$refs.nameInput) this.$refs.nameInput.focus();
+            });
+          }
+        },
+
+        closeBooking() {
+          if (this.sending) return;
+          this.bookingOpen = false;
+          document.body.style.overflow = '';
+          if (this.success) this.resetForm();
+        },
+
+        resetForm() {
+          this.success = false;
+          this.sending = false;
+          this.formError = '';
+          this.bookingRef = '';
+          this.form = { name: '', phone: '', guests: '2', time: '12:00' };
+        },
+
+        submitBooking() {
+          if (this.sending) return;
+          this.formError = '';
+          if (this.form.name.trim().length < 2) {
+            this.formError = 'Пожалуйста, укажите имя.';
+            this.$refs.nameInput?.focus();
+            return;
+          }
+          const digits = this.form.phone.replace(/\D/g, '');
+          if (digits.length < 10) {
+            this.formError = 'Проверьте номер телефона — в нём должно быть не меньше 10 цифр.';
+            return;
+          }
+          if (!this.form.time) {
+            this.formError = 'Выберите удобное время.';
+            return;
+          }
+          if (this.form.time < '08:00' || this.form.time > '20:30') {
+            this.formError = 'Бронируем столы с 08:00 до 20:30. Выберите время в этом интервале.';
+            return;
+          }
+          this.sending = true;
+          window.setTimeout(() => {
+            this.sending = false;
+            this.success = true;
+            this.bookingRef = 'ЗТ-' + Math.floor(1000 + Math.random() * 9000);
+          }, 900);
+        }
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>
