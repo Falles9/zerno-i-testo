@@ -714,14 +714,15 @@
             <p class="mt-5 max-w-sm text-[13px] leading-6 text-ink/55">Оставьте контакты и удобное время. Перезвоним в течение 15 минут, чтобы подтвердить бронь.</p>
 
             <form class="mt-6" @submit.prevent="submitBooking()" novalidate>
+              <input type="text" x-model="form.company" tabindex="-1" autocomplete="off" aria-hidden="true" class="pointer-events-none absolute left-[-9999px] h-px w-px opacity-0">
               <div class="grid gap-4 sm:grid-cols-2">
                 <label class="block">
                   <span class="mb-2 block text-xs font-medium text-ink/70">Ваше имя</span>
-                  <input type="text" x-ref="nameInput" x-model.trim="form.name" @input="formError = ''" autocomplete="name" placeholder="Анна" class="block w-full rounded-xl border border-ink/15 bg-ink/[0.04] px-4 py-3.5 text-base text-ink outline-none transition placeholder:text-ink/30 focus:border-clay/60 focus:bg-ink/[0.06] focus:ring-4 focus:ring-clay/10" required>
+                  <input type="text" x-ref="nameInput" x-model.trim="form.name" @input="formError = ''" autocomplete="name" maxlength="60" placeholder="Анна" class="block w-full rounded-xl border border-ink/15 bg-ink/[0.04] px-4 py-3.5 text-base text-ink outline-none transition placeholder:text-ink/30 focus:border-clay/60 focus:bg-ink/[0.06] focus:ring-4 focus:ring-clay/10" required>
                 </label>
                 <label class="block">
                   <span class="mb-2 block text-xs font-medium text-ink/70">Телефон</span>
-                  <input type="tel" x-model.trim="form.phone" @input="formError = ''" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" class="block w-full rounded-xl border border-ink/15 bg-ink/[0.04] px-4 py-3.5 text-base text-ink outline-none transition placeholder:text-ink/30 focus:border-clay/60 focus:bg-ink/[0.06] focus:ring-4 focus:ring-clay/10" required>
+                  <input type="tel" x-model.trim="form.phone" @input="formError = ''" autocomplete="tel" inputmode="tel" maxlength="25" placeholder="+7 (___) ___-__-__" class="block w-full rounded-xl border border-ink/15 bg-ink/[0.04] px-4 py-3.5 text-base text-ink outline-none transition placeholder:text-ink/30 focus:border-clay/60 focus:bg-ink/[0.06] focus:ring-4 focus:ring-clay/10" required>
                 </label>
                 <label class="block">
                   <span class="mb-2 block text-xs font-medium text-ink/70">Количество гостей</span>
@@ -808,7 +809,8 @@
         success: false,
         formError: '',
         bookingRef: '',
-        form: { name: '', phone: '', guests: '2', time: '12:00' },
+        formOpenedAt: 0,
+        form: { name: '', phone: '', guests: '2', time: '12:00', company: '' },
         tabs: [
           {
             id: 'coffee',
@@ -889,6 +891,8 @@
           this.mobileOpen = false;
           this.success = false;
           this.formError = '';
+          this.form.company = '';
+          this.formOpenedAt = Date.now();
           this.bookingOpen = true;
           document.body.style.overflow = 'hidden';
           if (window.matchMedia('(min-width: 640px)').matches) {
@@ -910,7 +914,7 @@
           this.sending = false;
           this.formError = '';
           this.bookingRef = '';
-          this.form = { name: '', phone: '', guests: '2', time: '12:00' };
+          this.form = { name: '', phone: '', guests: '2', time: '12:00', company: '' };
         },
 
         async submitBooking() {
@@ -922,7 +926,7 @@
             return;
           }
           const digits = this.form.phone.replace(/\D/g, '');
-          if (digits.length < 10) {
+          if (digits.length < 10 || digits.length > 15) {
             this.formError = 'Проверьте номер телефона — в нём должно быть не меньше 10 цифр.';
             return;
           }
@@ -932,6 +936,29 @@
           }
           if (this.form.time < '08:00' || this.form.time > '20:30') {
             this.formError = 'Бронируем столы с 08:00 до 20:30. Выберите время в этом интервале.';
+            return;
+          }
+          if (this.form.company) {
+            this.formError = 'Не удалось отправить. Попробуйте ещё раз.';
+            return;
+          }
+          if (this.formOpenedAt && Date.now() - this.formOpenedAt < 2500) {
+            this.formError = 'Секунду, проверяем данные…';
+            return;
+          }
+          let lastSent = 0, sentToday = 0;
+          const today = new Date().toISOString().slice(0, 10);
+          try {
+            lastSent = Number(localStorage.getItem('zt_last_booking') || 0);
+            const stat = JSON.parse(localStorage.getItem('zt_booking_stat') || '{}');
+            if (stat.date === today) sentToday = Number(stat.count || 0);
+          } catch (e) {}
+          if (Date.now() - lastSent < 60000) {
+            this.formError = 'Бронь уже отправлена. Повторно можно через минуту.';
+            return;
+          }
+          if (sentToday >= 10) {
+            this.formError = 'Слишком много заявок с этого устройства. Позвоните нам: +7 (8652) 22-14-14.';
             return;
           }
           this.bookingRef = 'ЗТ-' + Math.floor(1000 + Math.random() * 9000);
@@ -954,6 +981,13 @@
               signal: controller.signal
             });
             this.success = true;
+            try {
+              localStorage.setItem('zt_last_booking', String(Date.now()));
+              let count = 0;
+              const stat = JSON.parse(localStorage.getItem('zt_booking_stat') || '{}');
+              if (stat.date === today) count = Number(stat.count || 0);
+              localStorage.setItem('zt_booking_stat', JSON.stringify({ date: today, count: count + 1 }));
+            } catch (e) {}
           } catch (e) {
             this.formError = 'Не удалось отправить бронь. Позвоните нам: +7 (8652) 22-14-14.';
           } finally {
