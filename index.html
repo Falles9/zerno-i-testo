@@ -935,31 +935,29 @@
             return;
           }
           this.sending = true;
+          this.bookingRef = 'ЗТ-' + Math.floor(1000 + Math.random() * 9000);
+          const controller = new AbortController();
+          const timer = window.setTimeout(() => controller.abort(), 10000);
           try {
-            const res = await fetch('https://formsubmit.co/ajax/foryou5090x2d@gmail.com', {
+            await fetch('https://script.google.com/macros/s/AKfycbwHqW36kkuA9dh_1Aofr3bJWdaRgW2TCGbIoGwp_ul2Sw1aPRBvay28XitYx8mTJJ-9/exec', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify({
                 name: this.form.name,
                 phone: this.form.phone,
                 guests: this.form.guests,
                 time: this.form.time,
-                _subject: 'Бронь столика: ' + this.form.name + ', ' + this.form.guests + ' чел., ' + this.form.time,
-                _template: 'table',
-                _captcha: 'false',
-                _honey: '',
+                ref: this.bookingRef,
                 page: location.href
-              })
+              }),
+              signal: controller.signal
             });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            let data = null;
-            try { data = await res.json(); } catch (e) {}
-            if (data && String(data.success) === 'false') throw new Error(data.message || 'FormSubmit error');
             this.success = true;
-            this.bookingRef = 'ЗТ-' + Math.floor(1000 + Math.random() * 9000);
           } catch (e) {
             this.formError = 'Не удалось отправить бронь. Позвоните нам: +7 (8652) 22-14-14.';
           } finally {
+            window.clearTimeout(timer);
             this.sending = false;
           }
         }
