@@ -913,7 +913,7 @@
           this.form = { name: '', phone: '', guests: '2', time: '12:00' };
         },
 
-        submitBooking() {
+        async submitBooking() {
           if (this.sending) return;
           this.formError = '';
           if (this.form.name.trim().length < 2) {
@@ -935,11 +935,33 @@
             return;
           }
           this.sending = true;
-          window.setTimeout(() => {
-            this.sending = false;
+          try {
+            const res = await fetch('https://formsubmit.co/ajax/foryou5090x2d@gmail.com', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                name: this.form.name,
+                phone: this.form.phone,
+                guests: this.form.guests,
+                time: this.form.time,
+                _subject: 'Бронь столика: ' + this.form.name + ', ' + this.form.guests + ' чел., ' + this.form.time,
+                _template: 'table',
+                _captcha: 'false',
+                _honey: '',
+                page: location.href
+              })
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            let data = null;
+            try { data = await res.json(); } catch (e) {}
+            if (data && String(data.success) === 'false') throw new Error(data.message || 'FormSubmit error');
             this.success = true;
             this.bookingRef = 'ЗТ-' + Math.floor(1000 + Math.random() * 9000);
-          }, 900);
+          } catch (e) {
+            this.formError = 'Не удалось отправить бронь. Позвоните нам: +7 (8652) 22-14-14.';
+          } finally {
+            this.sending = false;
+          }
         }
       }
     }
