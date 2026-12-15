@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /privacy.html
+
+Sitemap: https://falles9.github.io/zerno-i-testo/sitemap.xml

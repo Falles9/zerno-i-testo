@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://falles9.github.io/zerno-i-testo/">
   <meta property="og:image" content="https://falles9.github.io/zerno-i-testo/img/interior.jpg">
+  <link rel="canonical" href="https://falles9.github.io/zerno-i-testo/">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%232C1E16'/%3E%3Cellipse%20cx='32'%20cy='32'%20rx='14'%20ry='19'%20fill='none'%20stroke='%23FAF7F2'%20stroke-width='2.5'/%3E%3Cpath%20d='M32%2014c-7%2010-7%2026%200%2036M32%2014c7%2010%207%2026%200%2036'%20fill='none'%20stroke='%23C86D51'%20stroke-width='2.5'%20stroke-linecap='round'/%3E%3C/svg%3E">
 
@@ -18,43 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            cream: 'rgb(var(--c-cream) / <alpha-value>)',
-            ink: 'rgb(var(--c-ink) / <alpha-value>)',
-            clay: 'rgb(var(--c-clay) / <alpha-value>)',
-            mocha: 'rgb(var(--c-mocha) / <alpha-value>)',
-            sand: 'rgb(var(--c-sand) / <alpha-value>)',
-            surface: 'rgb(var(--c-surface) / <alpha-value>)',
-            card: 'rgb(var(--c-card) / <alpha-value>)',
-            accent: 'rgb(var(--c-accent) / <alpha-value>)',
-            danger: 'rgb(var(--c-danger) / <alpha-value>)'
-          },
-          fontFamily: {
-            display: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif']
-          },
-          boxShadow: {
-            soft: '0 24px 70px -30px rgba(44, 30, 22, 0.35)',
-            card: '0 18px 40px -26px rgba(44, 30, 22, 0.3)'
-          },
-          opacity: {
-            15: '0.15',
-            35: '0.35',
-            45: '0.45',
-            55: '0.55',
-            65: '0.65',
-            85: '0.85'
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="css/style.css">
 
   <style>
     :root {
@@ -679,7 +644,9 @@
 
       <div class="mt-10 flex flex-col gap-3 border-t border-cream/10 pt-6 text-[11px] text-cream/35 sm:flex-row sm:items-center sm:justify-between">
         <p>© 2026 «Зерно и Тесто». Все права защищены.</p>
-        <p class="flex items-center gap-3">
+        <p class="flex flex-wrap items-center gap-3">
+          <a href="privacy.html" class="transition-colors hover:text-cream">Политика конфиденциальности</a>
+          <span class="h-1 w-1 rounded-full bg-clay/60"></span>
           <span>Москва</span>
           <span class="h-1 w-1 rounded-full bg-clay/60"></span>
           <span>Сделано с любовью к кофе и тесту</span>
@@ -746,7 +713,12 @@
 
               <p x-show="formError" x-cloak x-transition.opacity x-text="formError" class="mt-4 rounded-xl border border-clay/15 bg-clay/[0.07] px-4 py-3 text-xs leading-5 text-danger" role="alert" aria-live="polite"></p>
 
-              <button type="submit" :disabled="sending" class="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-cream transition-all duration-300 hover:bg-ink/85 disabled:cursor-wait disabled:opacity-80">
+              <label class="mt-5 flex cursor-pointer items-start gap-2.5 px-1 text-[11px] leading-4 text-ink/55">
+                <input type="checkbox" x-model="form.agree" @change="formError = ''" class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded accent-[#C86D51]">
+                <span>Согласен с <a href="privacy.html" target="_blank" rel="noopener" class="text-ink/75 underline underline-offset-2 transition-colors hover:text-clay">политикой обработки персональных данных</a></span>
+              </label>
+
+              <button type="submit" :disabled="sending" class="mt-4 inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-sm font-medium text-cream transition-all duration-300 hover:bg-ink/85 disabled:cursor-wait disabled:opacity-80">
                 <span x-show="!sending" class="inline-flex items-center gap-2.5">
                   Подтвердить бронь
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow-right"></use></svg>
@@ -756,7 +728,7 @@
                   <span class="h-4 w-4 animate-spin rounded-full border-2 border-cream/30 border-t-cream"></span>
                 </span>
               </button>
-              <p class="mt-3 px-2 text-center text-[10px] leading-4 text-ink/35">Нажимая на кнопку, вы соглашаетесь на обработку персональных данных. Никакого спама — только подтверждение брони.</p>
+              <p class="mt-3 px-2 text-center text-[10px] leading-4 text-ink/35">Никакого спама — только подтверждение брони.</p>
             </form>
           </div>
 
@@ -810,7 +782,7 @@
         formError: '',
         bookingRef: '',
         formOpenedAt: 0,
-        form: { name: '', phone: '', guests: '2', time: '12:00', company: '' },
+        form: { name: '', phone: '', guests: '2', time: '12:00', agree: false, company: '' },
         tabs: [
           {
             id: 'coffee',
@@ -914,7 +886,7 @@
           this.sending = false;
           this.formError = '';
           this.bookingRef = '';
-          this.form = { name: '', phone: '', guests: '2', time: '12:00', company: '' };
+          this.form = { name: '', phone: '', guests: '2', time: '12:00', agree: false, company: '' };
         },
 
         async submitBooking() {
@@ -936,6 +908,10 @@
           }
           if (this.form.time < '08:00' || this.form.time > '20:30') {
             this.formError = 'Бронируем столы с 08:00 до 20:30. Выберите время в этом интервале.';
+            return;
+          }
+          if (!this.form.agree) {
+            this.formError = 'Нужно согласие на обработку персональных данных.';
             return;
           }
           if (this.form.company) {
